@@ -5,7 +5,7 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const slugs = ['etf-name-vs-holdings', 'recommendation-evidence-check', 'etf-overlap-diversification', 'price-rise-buy-check', 'fund-etf-price-basis', 'choose-recommendation-service', 'ask-ai-about-stocks', 'split-buying-basics', 'insufficient-data-stocks', 'check-my-insurance', 'no-recommendation-in-falling-market', 'market-regime-basics', 'us-etf-holdings-check', 'driver-insurance-overlap-check', 'fund-fee-class-check', 'dividend-investing-basics', 'vectus-service-flow', 'vectus-stock-check-tools', 'vectus-dividend-screen', 'vectus-post-drop-sideways-screen', 'vectus-my-portfolio-screen', 'vectus-market-fragility-check', 'vectus-portfolio-overlap-check', 'vectus-portfolio-co-movement', 'vectus-economic-calendar', 'vectus-news-impact-briefing'];
+const slugs = ['etf-name-vs-holdings', 'recommendation-evidence-check', 'etf-overlap-diversification', 'price-rise-buy-check', 'fund-etf-price-basis', 'choose-recommendation-service', 'ask-ai-about-stocks', 'split-buying-basics', 'insufficient-data-stocks', 'check-my-insurance', 'no-recommendation-in-falling-market', 'market-regime-basics', 'us-etf-holdings-check', 'driver-insurance-overlap-check', 'fund-fee-class-check', 'dividend-investing-basics', 'vectus-service-flow', 'vectus-stock-check-tools', 'vectus-dividend-screen', 'vectus-post-drop-sideways-screen', 'vectus-my-portfolio-screen', 'vectus-market-fragility-check', 'vectus-portfolio-overlap-check', 'vectus-portfolio-co-movement', 'vectus-economic-calendar', 'vectus-news-impact-briefing', 'vectus-today-assets-market-flow'];
 
 test('guide articles are indexable, have canonical, description and structured data', () => {
   for (const slug of slugs) {
@@ -51,7 +51,8 @@ test('guide link is in the Korean menus and articles end with a service button a
   for (const slug of slugs) {
     const html = read(`guide/${slug}/index.html`);
     assert.match(html, /<figure class="guide-figure">[\s\S]*<svg[^>]*role="img"/, slug);
-    assert.match(html, /<a class="guide-cta-button" href="https:\/\/vectuslab\.ai\/\?entry=guide"[^>]*rel="noopener noreferrer"/, slug);
+    const route = slug === 'vectus-today-assets-market-flow' ? '/logged-home' : slug === 'vectus-post-drop-sideways-screen' ? '/reports/post-drop-sideways' : '/';
+    assert.ok(html.includes(`<a class="guide-cta-button" href="https://vectuslab.ai${route}?entry=guide" target="_blank" rel="noopener noreferrer">`), slug);
     assert.match(html, /수익을 약속하지 않습니다/, slug);
   }
 });
@@ -84,4 +85,29 @@ test('every service link in guide pages carries the guide entry marker, never th
     }
   }
   assert.ok(found >= slugs.length * 2, 'guide service links ' + found);
+});
+
+test('feature guides keep visible answers and FAQ aligned with interactive examples', () => {
+  for (const slug of ['vectus-today-assets-market-flow', 'vectus-post-drop-sideways-screen']) {
+    const html = read(`guide/${slug}/index.html`);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const visible = html.match(/<p><strong>한 줄 답:<\/strong> (.*?)<\/p>/)[1];
+    assert.equal(data['@graph'][1].mainEntity[0].acceptedAnswer.text, visible, slug);
+    assert.equal(data['@graph'][0].description, visible, slug);
+    assert.match(html, /data-gm="compare"/);
+    assert.match(html, /예시[（(]가상[）)]/);
+    assert.match(html, /src="\/guide-widgets\.js"/);
+    assert.match(html, /2026-12-02/);
+    for (const node of html.matchAll(/<li data-label="[^"]+" data-values="([^"]+)" data-categories="([^"]+)">/g)) {
+      const values = node[1].split(',').map(Number);
+      assert.ok(values.length > 1 && values.every(v => Number.isFinite(v) && v >= 0 && v <= 100), slug);
+      if (html.includes('data-chart="bar"')) {
+        assert.equal(values.length, node[2].split(',').length);
+        assert.equal(values.reduce((a,b) => a+b,0), 100);
+      }
+    }
+  }
+  const recovery = read('guide/vectus-post-drop-sideways-screen/index.html');
+  for (const label of ['횡보·약세 관찰', '단기 회복 조짐', '상승 추세 유지', '상승전환 신호', '상승으로 조건 이탈', '고점 회복 완료']) assert.ok(recovery.includes(label), label);
+  assert.doesNotMatch(recovery, /고개 들기 전|재편입 후보|뒤 단계로 갈수록/);
 });
