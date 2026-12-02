@@ -210,11 +210,46 @@
     ui.appendChild(tg.el); ui.appendChild(svg); ui.appendChild(panel); run(0);
   };
 
+  // Two feature guides reuse the existing controls, palette and figure layout.
+  BUILD.compare = function (root, ui) {
+    var english = document.documentElement.lang === 'en';
+    var example = english ? 'Fictional example' : '가상 예시';
+    var items = Array.from(root.querySelectorAll('.gm-src li')).map(function (li) {
+      return { label: li.getAttribute('data-label'), text: li.textContent,
+        values: li.getAttribute('data-values').split(',').map(Number),
+        categories: li.getAttribute('data-categories').split(',') };
+    });
+    var svg = svgRoot(root.getAttribute('data-title'), english ? 'An illustrative chart, not live prices or a recommendation.' : '선택한 가상 예시의 그래프입니다. 실제 시세나 추천 결과가 아닙니다.', 640, 250);
+    var plot = s('g', {}), panel = panelEl();
+    svg.appendChild(plot);
+    function show(index) {
+      var item = items[index];
+      plot.replaceChildren();
+      plot.appendChild(s('line', { x1: 40, y1: 210, x2: 610, y2: 210, 'class': 'gm-axis' }));
+      if (root.getAttribute('data-chart') === 'bar') {
+        item.values.forEach(function (v, i) {
+          var x = 70 + i * 180, height = v * 1.5;
+          plot.appendChild(s('rect', { x: x, y: 210 - height, width: 100, height: height, rx: 6, 'class': 'gm-bar2' + (i % 2 ? ' neg' : '') }));
+          plot.appendChild(T(x + 50, 200 - height, v + '%'));
+          plot.appendChild(T(x + 50, 238, item.categories[i], 'gm-t muted'));
+        });
+      } else {
+        plot.appendChild(s('path', { d: D(item.values.map(function (v, i) { return [40 + i * 570 / (item.values.length - 1), 210 - v * 1.8]; })), fill: 'none', 'class': 'gm-line' }));
+        plot.appendChild(T(40, 238, item.categories[0], 'gm-t muted', 'start'));
+        plot.appendChild(T(610, 238, item.categories[1], 'gm-t muted', 'end'));
+      }
+      panel.textContent = item.label + ' · ' + item.text;
+      svg.setAttribute('aria-label', root.getAttribute('data-title') + ' · ' + item.label + ' · ' + example + '. ' + item.text);
+    }
+    ui.appendChild(toggle(items.map(function (item) { return item.label; }), show, 0).el);
+    ui.appendChild(svg); ui.appendChild(panel); show(0);
+  };
+
   document.querySelectorAll('[data-gm]').forEach(function (root) {
     var type = root.getAttribute('data-gm'); if (!BUILD[type]) return;
     var fig = root.closest('figure'); var fb = fig && fig.querySelector('svg[role="img"]'); if (fb) fb.classList.add('gm-fallback');
     var ui = h('div', { 'class': 'gm-ui' }); root.appendChild(ui);
     BUILD[type](root, ui);
-    if (type !== 'pick') { var bar = ui.querySelector('.gm-toggle') || ui.querySelector('.gm-range'); if (bar) { var bd = h('span', { 'class': 'gm-badge' }, '예시(가상)'); bar.appendChild(bd); } }
+    if (type !== 'pick') { var bar = ui.querySelector('.gm-toggle') || ui.querySelector('.gm-range'); if (bar) { var bd = h('span', { 'class': 'gm-badge' }, document.documentElement.lang === 'en' ? 'Fictional example' : '예시(가상)'); bar.appendChild(bd); } }
   });
 })();
