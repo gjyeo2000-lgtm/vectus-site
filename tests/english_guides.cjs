@@ -5,7 +5,8 @@ const test = require('node:test');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
-const slugs = ['vectus-today-assets-market-flow', 'vectus-post-drop-sideways-screen'];
+const catalog = require('./guide_catalog.json');
+const slugs = catalog.existing.concat(catalog.added);
 
 test('English guides mirror the Korean structure, example values and service routes', () => {
   for (const slug of slugs) {
@@ -24,8 +25,7 @@ test('English guides mirror the Korean structure, example values and service rou
     assert.equal((en.match(/<h2>/g) || []).length, (ko.match(/<h2>/g) || []).length);
     assert.deepEqual([...en.matchAll(/data-values="([^"]+)"/g)].map(m => m[1]), [...ko.matchAll(/data-values="([^"]+)"/g)].map(m => m[1]));
     assert.deepEqual([...en.matchAll(/href="(https:\/\/vectuslab\.ai[^"]*)"/g)].map(m => m[1]), [...ko.matchAll(/href="(https:\/\/vectuslab\.ai[^"]*)"/g)].map(m => m[1]));
-    assert.match(en, /Fictional example/);
-    assert.match(en, /data-gm="compare"/);
+    assert.match(en, /data-gm="[a-z]+"/);
     assert.match(en, /<svg[^>]*role="img"/);
     assert.match(en, /src="\/site-visits\.js"/);
     assert.doesNotMatch(en, /noindex/);
@@ -36,7 +36,7 @@ test('English guides mirror the Korean structure, example values and service rou
 
 test('English guides are discoverable with reciprocal language links, index and sitemap', () => {
   assert.equal((read('en/index.html').match(/href="\/en\/guide\/"/g) || []).length, 2);
-  assert.equal((read('en/guide/index.html').match(/<li class="guide-card">/g) || []).length, 2);
+  assert.equal((read('en/guide/index.html').match(/<li class="guide-card">/g) || []).length, 28);
   for (const route of ['guide/', ...slugs.map(s => `guide/${s}/`)]) {
     for (const prefix of ['', 'en/']) {
       const html = read(`${prefix}${route}index.html`);

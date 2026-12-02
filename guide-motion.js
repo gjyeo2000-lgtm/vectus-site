@@ -1,4 +1,5 @@
 (function () {
+  var english = document.documentElement.lang === 'en';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var figs = document.querySelectorAll('[data-gm]');
   if (!figs.length) return;
@@ -22,6 +23,13 @@
       var d = days[day];
       var kind = d.getAttribute('data-kind');
       var label = d.getAttribute('data-label');
+      if (english) {
+        if (kind === 'none') return '<strong>' + label + '</strong> No scheduled releases are shown for this day.';
+        if (kind === 'hold') return '<strong>' + label + '</strong> Market holiday. Review the market reaction on the next trading day.';
+        return phase === 'before'
+          ? '<strong>' + label + ' · Before release</strong> Scheduled releases: ' + d.getAttribute('data-n') + '. Check the approaching release date and possible volatility.'
+          : '<strong>' + label + ' · After release</strong> Compare the published actual figures with market movements separately.';
+      }
       if (kind === 'none') return '<strong>' + label + '</strong> 공개된 일정이 없는 날입니다. 이 날은 확인할 발표가 없습니다.';
       if (kind === 'hold') return '<strong>' + label + '</strong> 휴장일입니다. 거래가 없는 날이므로 시장 반응은 다음 거래일 흐름에서 확인합니다.';
       return phase === 'before'
@@ -50,7 +58,9 @@
     var cur = 0, raf = 0;
     function setScore(s) {
       needle.style.transform = 'rotate(' + (s * 1.8 - 90) + 'deg)';
-      state.textContent = s >= 70 ? '경보 기준 이상' : '경보 기준 미만';
+      state.textContent = english
+        ? (s >= 70 ? 'At or above alert threshold' : 'Below alert threshold')
+        : (s >= 70 ? '경보 기준 이상' : '경보 기준 미만');
       if (reduce) { num.textContent = s; cur = s; return; }
       cancelAnimationFrame(raf);
       var from = cur, t0 = null;

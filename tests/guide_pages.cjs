@@ -5,7 +5,24 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-const slugs = ['etf-name-vs-holdings', 'recommendation-evidence-check', 'etf-overlap-diversification', 'price-rise-buy-check', 'fund-etf-price-basis', 'choose-recommendation-service', 'ask-ai-about-stocks', 'split-buying-basics', 'insufficient-data-stocks', 'check-my-insurance', 'no-recommendation-in-falling-market', 'market-regime-basics', 'us-etf-holdings-check', 'driver-insurance-overlap-check', 'fund-fee-class-check', 'dividend-investing-basics', 'vectus-service-flow', 'vectus-stock-check-tools', 'vectus-dividend-screen', 'vectus-post-drop-sideways-screen', 'vectus-my-portfolio-screen', 'vectus-market-fragility-check', 'vectus-portfolio-overlap-check', 'vectus-portfolio-co-movement', 'vectus-economic-calendar', 'vectus-news-impact-briefing', 'vectus-today-assets-market-flow'];
+const catalog = require('./guide_catalog.json');
+const slugs = catalog.existing.concat(catalog.added);
+
+test('all 26 existing questions survive alongside the two distinct new articles', () => {
+  assert.equal(catalog.existing.length, 26);
+  assert.equal(new Set(slugs).size, 28);
+  const index = read('guide/index.html');
+  const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
+  for (const [slug, question] of Object.entries(catalog.original_questions)) {
+    assert.ok(index.includes(`<a href="/guide/${slug}/">${escape(question)}</a>`), slug);
+  }
+  for (const prefix of ['', 'en/']) {
+    const dirs = fs.readdirSync(path.join(root, prefix, 'guide'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+    assert.deepEqual(dirs.sort(), [...slugs].sort(), prefix);
+  }
+  assert.ok(index.includes('/guide/vectus-post-drop-sideways-screen/'));
+  assert.ok(index.includes('/guide/vectus-post-drop-upturn-candidates/'));
+});
 
 test('guide articles are indexable, have canonical, description and structured data', () => {
   for (const slug of slugs) {
@@ -51,7 +68,7 @@ test('guide link is in the Korean menus and articles end with a service button a
   for (const slug of slugs) {
     const html = read(`guide/${slug}/index.html`);
     assert.match(html, /<figure class="guide-figure">[\s\S]*<svg[^>]*role="img"/, slug);
-    const route = slug === 'vectus-today-assets-market-flow' ? '/logged-home' : slug === 'vectus-post-drop-sideways-screen' ? '/reports/post-drop-sideways' : '/';
+    const route = slug === 'vectus-today-assets-market-flow' ? '/logged-home' : ['vectus-post-drop-sideways-screen', 'vectus-post-drop-upturn-candidates'].includes(slug) ? '/reports/post-drop-sideways' : '/';
     assert.ok(html.includes(`<a class="guide-cta-button" href="https://vectuslab.ai${route}?entry=guide" target="_blank" rel="noopener noreferrer">`), slug);
     assert.match(html, /수익을 약속하지 않습니다/, slug);
   }
@@ -88,7 +105,7 @@ test('every service link in guide pages carries the guide entry marker, never th
 });
 
 test('feature guides keep visible answers and FAQ aligned with interactive examples', () => {
-  for (const slug of ['vectus-today-assets-market-flow', 'vectus-post-drop-sideways-screen']) {
+  for (const slug of ['vectus-today-assets-market-flow', 'vectus-post-drop-upturn-candidates']) {
     const html = read(`guide/${slug}/index.html`);
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const visible = html.match(/<p><strong>한 줄 답:<\/strong> (.*?)<\/p>/)[1];
@@ -107,7 +124,7 @@ test('feature guides keep visible answers and FAQ aligned with interactive examp
       }
     }
   }
-  const recovery = read('guide/vectus-post-drop-sideways-screen/index.html');
+  const recovery = read('guide/vectus-post-drop-upturn-candidates/index.html');
   for (const label of ['횡보·약세 관찰', '단기 회복 조짐', '상승 추세 유지', '상승전환 신호', '상승으로 조건 이탈', '고점 회복 완료']) assert.ok(recovery.includes(label), label);
   assert.doesNotMatch(recovery, /고개 들기 전|재편입 후보|뒤 단계로 갈수록/);
 });
