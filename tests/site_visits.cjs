@@ -14,7 +14,7 @@ test('every published page loads the shared anonymous visit beacon', () => {
   }
 });
 
-test('beacon sends the same unique anonymous event to AWS and test without credentials', () => {
+test('beacon sends a unique anonymous event to AWS production without credentials', () => {
   const script = fs.readFileSync(path.join(root, 'site-visits.js'), 'utf8');
   const calls = [];
   const context = { location: { hostname: 'vectuslab.com', pathname: '/en/stock/' },
@@ -24,7 +24,6 @@ test('beacon sends the same unique anonymous event to AWS and test without crede
   vm.runInNewContext(script, context);
   assert.deepEqual(calls.map((call) => call[0]), [
     'https://vectuslab.ai/api/public/site-visit',
-    'https://test.vectuslab.ai/api/public/site-visit',
   ]);
   for (const call of calls) {
     assert.deepEqual(JSON.parse(call[1].body), {
@@ -58,21 +57,19 @@ function runWithDocument(script, hostname, pathname) {
 
 const linkTo = (href) => ({ target: { closest: () => ({ href }) }, type: 'click', button: 0 });
 
-test('service link click sends one cta signal to both servers with its own event id', () => {
+test('service link click sends one cta signal to AWS production with its own event id', () => {
   const script = fs.readFileSync(path.join(root, 'site-visits.js'), 'utf8');
   const { calls, listeners } = runWithDocument(script, 'vectuslab.com', '/stock/');
   calls.length = 0;
   listeners.click(linkTo('https://vectuslab.ai/?entry=website'));
   assert.deepEqual(calls.map((call) => call[0]), [
     'https://vectuslab.ai/api/public/site-visit',
-    'https://test.vectuslab.ai/api/public/site-visit',
   ]);
   const bodies = calls.map((call) => JSON.parse(call[1].body));
   assert.equal(bodies[0].kind, 'cta');
   assert.equal(bodies[0].path, '/stock/');
-  assert.deepEqual(bodies[0], bodies[1]);
   listeners.click(linkTo('https://vectuslab.ai/guest-home?entry=website'));
-  assert.notEqual(JSON.parse(calls[2][1].body).event_id, bodies[0].event_id);
+  assert.notEqual(JSON.parse(calls[1][1].body).event_id, bodies[0].event_id);
 });
 
 test('only marked service links count; middle button counts, right button and other links do not', () => {
@@ -88,7 +85,7 @@ test('only marked service links count; middle button counts, right button and ot
   listeners.auxclick({ ...linkTo('https://vectuslab.ai/?entry=website'), type: 'auxclick', button: 2 });
   assert.equal(calls.length, 0);
   listeners.auxclick({ ...linkTo('https://vectuslab.ai/?entry=website'), type: 'auxclick', button: 1 });
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 1);
 });
 
 test('every link to the service carries the website entry marker', () => {
@@ -110,7 +107,7 @@ test('guide service links send the same cta signal and unknown entry values do n
   const { calls, listeners } = runWithDocument(script, 'vectuslab.com', '/guide/check-my-insurance/');
   calls.length = 0;
   listeners.click(linkTo('https://vectuslab.ai/?entry=guide'));
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 1);
   const body = JSON.parse(calls[0][1].body);
   assert.equal(body.kind, 'cta');
   assert.equal(body.path, '/guide/check-my-insurance/');

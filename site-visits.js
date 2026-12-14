@@ -1,9 +1,8 @@
 (() => {
   if (!['vectuslab.com', 'www.vectuslab.com'].includes(location.hostname)) return;
   if (!globalThis.crypto?.randomUUID) return;
-  // 상용(AWS) 서비스와 기존 test 서버 대시보드 양쪽에 같은 신호를 보낸다. 두 서버는 DB 가 따로라
-  // 한쪽에만 보내면 다른 쪽 대시보드의 홈페이지 수치가 비어 보인다.
-  const endpoints = ['https://vectuslab.ai/api/public/site-visit', 'https://test.vectuslab.ai/api/public/site-visit'];
+  // 상용(AWS) 서비스 대시보드로 익명 방문 신호를 보낸다(test.vectuslab.ai 공개 경로 폐쇄 후 운영 단일 전송).
+  const endpoints = ['https://vectuslab.ai/api/public/site-visit'];
   const send = (extra) => {
     const body = JSON.stringify({ event_id: crypto.randomUUID(), path: location.pathname, ...extra });
     endpoints.forEach((url) => {
