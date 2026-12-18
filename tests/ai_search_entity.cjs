@@ -48,3 +48,24 @@ test('llms.txt summarizes the service with the homepage description and only liv
   }
   assert.doesNotMatch(llms, /vectuslabs\.com\//);
 });
+
+test('every page with Open Graph tags names the site so AI answers cite 벡투스, not a bare domain', () => {
+  const pages = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+      const rel = dir ? `${dir}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(rel);
+      else if (entry.name === 'index.html') pages.push(rel);
+    }
+  };
+  walk('');
+  let checked = 0;
+  for (const rel of pages) {
+    const html = read(rel);
+    if (!html.includes('property="og:type"')) continue;
+    checked += 1;
+    assert.match(html, /<meta property="og:site_name" content="(벡투스|Vectus \| 벡투스|Vectus)"\s*\/?>/, rel);
+  }
+  assert.ok(checked >= 60, `checked ${checked} pages`);
+});
