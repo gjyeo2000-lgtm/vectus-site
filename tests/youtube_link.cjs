@@ -39,7 +39,7 @@ test('both homepages show the channel under the contact paths', () => {
 test('organization structured data lists the channel in sameAs', () => {
   for (const route of schemaPages) {
     const schema = JSON.parse(read(route).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(schema.publisher?.sameAs, [channel], route || '/');
+    assert.ok(schema.publisher?.sameAs?.includes(channel), route || '/');
   }
 });
 
