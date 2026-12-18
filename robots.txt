@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
 
+# AI 검색·답변 서비스가 공개 소개 페이지를 읽고 인용할 수 있게 명시적으로 허용한다.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://vectuslab.com/sitemap.xml

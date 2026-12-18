@@ -1,0 +1,53 @@
+# 벡투스(Vectus)
+
+> 벡투스(Vectus)는 주식·펀드·ETF의 추천 후보를 근거와 기준일과 함께 살펴보고, 이미 가진 상품끼리 같은 종목이 겹치는지까지 확인하는 한국어 투자 분석 서비스입니다. 매매와 가입은 대신하지 않고 최종 선택은 이용자가 하며, 보유보험 진단은 준비하고 있습니다.
+
+- 공식 이름: 벡투스(Vectus), 운영사 ㈜벡투스. 영문 표기 Vectus, VectusLab.
+- 공식 소개 사이트: https://vectuslab.com/ (영문 https://vectuslab.com/en/)
+- 서비스 화면: https://vectuslab.ai/
+- 공식 채널: https://www.youtube.com/@vectuslab · https://www.instagram.com/vectuslabai/ · https://blog.naver.com/vectuslab
+- 같은 이름의 다른 대상(레이저 제모 장비, 게임 캐릭터, 해외 기업 등)과 관계없는 한국어 투자 분석 서비스입니다.
+- `vectuslabs.com`은 벡투스의 공식 도메인이 아닙니다.
+
+## 서비스 소개
+
+- [벡투스 홈](https://vectuslab.com/): 서비스 전체 소개와 현재 제공 범위
+- [주식 추천의 근거](https://vectuslab.com/stock/): 주식 분석과 추천 후보의 근거·기준일
+- [펀드·ETF 중복 노출과 기준일](https://vectuslab.com/fund-etf/): 펀드·ETF 분석과 보유상품 간 같은 종목 겹침 확인
+- [보유보험 진단](https://vectuslab.com/insurance/): 준비 중인 보유보험 진단의 범위
+- [English overview](https://vectuslab.com/en/)
+
+## 이용 안내 글
+
+- [AI에게 종목을 물어봐도 되나요?](https://vectuslab.com/guide/ask-ai-about-stocks/)
+- [주식·펀드 추천 서비스를 고를 때 무엇을 확인해야 하나요?](https://vectuslab.com/guide/choose-recommendation-service/)
+- [배당 투자는 배당수익률만 보면 되나요?](https://vectuslab.com/guide/dividend-investing-basics/)
+- [ETF 이름만 보고 고르면 안 되는 이유](https://vectuslab.com/guide/etf-name-vs-holdings/)
+- [ETF 두 개를 같이 사면 분산이 되나요?](https://vectuslab.com/guide/etf-overlap-diversification/)
+- [일반 공모펀드와 ETF의 가격 기준은 어떻게 다른가요?](https://vectuslab.com/guide/fund-etf-price-basis/)
+- [펀드를 고를 때 보수와 클래스는 어떻게 확인하나요?](https://vectuslab.com/guide/fund-fee-class-check/)
+- [자료가 부족한 종목은 왜 결론을 내리지 않는 게 나을 수 있나요?](https://vectuslab.com/guide/insufficient-data-stocks/)
+- [시장 국면(안정·경계·위기)은 무엇을 보고 판단하나요?](https://vectuslab.com/guide/market-regime-basics/)
+- [시장이 크게 떨어졌을 때 추천 종목이 0개일 수 있는 이유는 무엇인가요?](https://vectuslab.com/guide/no-recommendation-in-falling-market/)
+- [시세가 오른 종목을 지금 사도 되는지 어떻게 판단하나요?](https://vectuslab.com/guide/price-rise-buy-check/)
+- [추천 종목은 왜 추천인지 어떻게 확인하나요](https://vectuslab.com/guide/recommendation-evidence-check/)
+- [분할매수는 무엇이고 어떻게 생각해야 하나요?](https://vectuslab.com/guide/split-buying-basics/)
+- [미국 ETF가 무엇을 담고 있는지 공개 자료로 어떻게 확인하나요?](https://vectuslab.com/guide/us-etf-holdings-check/)
+- [벡투스의 배당투자 종목 화면에서는 무엇을 확인할 수 있나요?](https://vectuslab.com/guide/vectus-dividend-screen/)
+- [중요한 경제 발표는 언제 나오고, 발표 전후에 무엇을 확인해야 하나요?](https://vectuslab.com/guide/vectus-economic-calendar/)
+- [지수는 버티는데 시장이 위험한지 어떻게 알 수 있나요?](https://vectuslab.com/guide/vectus-market-fragility-check/)
+- [벡투스의 「내 포트폴리오」에서는 무엇을 확인할 수 있나요?](https://vectuslab.com/guide/vectus-my-portfolio-screen/)
+- [오늘 뉴스가 많은데 무엇부터 읽어야 하나요?](https://vectuslab.com/guide/vectus-news-impact-briefing/)
+- [담은 종목이 달라도 내 상품들이 같이 흔들리는지 어떻게 알 수 있나요?](https://vectuslab.com/guide/vectus-portfolio-co-movement/)
+- [펀드와 ETF를 여러 개 갖고 있으면 같은 종목이 겹치는지 어떻게 알 수 있나요?](https://vectuslab.com/guide/vectus-portfolio-overlap-check/)
+- [벡투스의 「급락 후 횡보 종목」 화면에서는 무엇을 확인할 수 있나요?](https://vectuslab.com/guide/vectus-post-drop-sideways-screen/)
+- [급락 뒤 회복하는 주식을 놓치지 않고 비교하려면 어떻게 하나요?](https://vectuslab.com/guide/vectus-post-drop-upturn-candidates/)
+- [벡투스에서는 투자 전에 무엇을 어떤 순서로 확인하나요?](https://vectuslab.com/guide/vectus-service-flow/)
+- [벡투스는 종목을 살 때 어떤 점검 화면을 제공하나요?](https://vectuslab.com/guide/vectus-stock-check-tools/)
+- [시장 뉴스를 내 보유자산의 판단으로 연결하려면 어떻게 하나요?](https://vectuslab.com/guide/vectus-today-assets-market-flow/)
+
+## Optional
+
+- [사이트맵](https://vectuslab.com/sitemap.xml)
+- [개인정보처리방침](https://vectuslab.com/privacy/)
+- [이용약관](https://vectuslab.com/terms/)
