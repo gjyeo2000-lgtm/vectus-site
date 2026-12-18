@@ -17,5 +17,5 @@ test('head description opens with the same sentence and keeps the scope notice',
   assert.ok(m);
   assert.ok(m[1].startsWith('벡투스(Vectus)는 주식·펀드·ETF의 추천 후보를'));
   assert.ok(m[1].includes('보유보험 진단은 준비하고 있습니다.'));
-  assert.ok(head.includes('<title>벡투스(Vectus) — 주식·펀드·ETF 투자 분석 서비스</title>'));
+  assert.ok(head.includes('<title>벡투스(Vectus) — AI 주식·펀드·ETF 투자 분석 서비스</title>'));
 });
