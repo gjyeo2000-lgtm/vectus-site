@@ -291,3 +291,12 @@ PO 지시(「여러가지 질문을 해보세요. 가이드에 있는 질문을 
 3. §9-1의 Bing 항목을 PO 제출 완료로 고쳤다.
 
 다음 정기 측정(2026-12-23)에서 같은 질문 10개를 다시 넣어 비교한다.
+
+### 10-6. 배포 뒤 확인과 추가 수정(2026-12-18)
+
+1. 엔진 PR 8920을 배포했다. 운영 `/version.json`과 `/health`가 모두 병합 커밋 b48b7776을 가리켰다. 첫 HTML에는 대표 주소 태그가 없다. 렌더링 뒤에는 국내 주식시장, 주요종목, 배당 순위, 미국 ETF 화면의 대표 주소와 og:url이 각 화면 자기 주소였다. 홈은 홈 주소였다.
+2. vectuslab.ai 사이트맵 주소 22개를 IndexNow 세 곳(api.indexnow.org, Bing, 네이버)에 보냈고 모두 200을 받았다.
+3. 노출 화면 22개를 운영에서 차례로 열어 화면이 내용을 받는 주소를 모았다. 홈과 주요종목을 뺀 20개 화면이 `/api/v1/b2c/reports/`와 `/api/v1/b2c/recommendation/`에서 내용을 받는다. 그런데 robots.txt의 `Disallow: /api/`가 이 경로를 막아, 검색엔진이 화면을 그릴 때 빈 틀만 보았다. Google은 콘텐츠가 기대는 API를 막지 말라고 안내한다([JavaScript SEO 기본사항](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [2023년 5월 오피스아워](https://developers.google.com/search/help/office-hours/2023/may)).
+4. 엔진 PR(gjyeo2000-lgtm/vectus#8921)로 두 경로만 `Allow`로 열었다. 나머지 `/api/`와 `/admin/`은 그대로 막는다.
+5. 내장 브라우저에서 Bing을 열면 「삼성전자 주가」 같은 일반 검색어도 결과가 비어 나왔다. 그래서 Bing 색인 수는 이 방법으로 측정하지 못했다. Bing 색인은 PO 계정의 Bing 웹마스터 도구에서 확인해야 한다.
+
