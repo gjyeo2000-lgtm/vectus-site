@@ -8,6 +8,33 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const catalog = require('./guide_catalog.json');
 const slugs = catalog.existing.concat(catalog.added);
 
+// 글이 설명하는 화면으로 바로 보낸다. 여기 없는 글(포트폴리오·보험·이용 순서)은 서비스 첫 화면으로 보낸다.
+// 로그인 없이 열리는 화면만 넣는다(2026-12-20 운영에서 확인).
+const screens = {
+  'ask-ai-about-stocks': '/reports/stock-judgment/combined',
+  'price-rise-buy-check': '/reports/stock-judgment/combined',
+  'vectus-stock-check-tools': '/reports/stock-judgment/combined',
+  'split-buying-basics': '/reports/stock-judgment/long-term',
+  'dividend-investing-basics': '/reports/stock-judgment/dividend-ranking',
+  'vectus-dividend-screen': '/reports/stock-judgment/dividend-ranking',
+  'choose-recommendation-service': '/recommendation',
+  'insufficient-data-stocks': '/recommendation',
+  'no-recommendation-in-falling-market': '/recommendation',
+  'recommendation-evidence-check': '/recommendation',
+  'etf-name-vs-holdings': '/issuer-comparison',
+  'fund-fee-class-check': '/issuer-comparison',
+  'etf-overlap-diversification': '/reports/us-etf',
+  'fund-etf-price-basis': '/reports/us-etf',
+  'us-etf-holdings-check': '/reports/us-etf',
+  'market-regime-basics': '/reports/market-summary',
+  'vectus-market-fragility-check': '/portfolio/fragility',
+  'vectus-economic-calendar': '/reports/economic-calendar',
+  'vectus-news-impact-briefing': '/reports/news-impact',
+  'vectus-today-assets-market-flow': '/logged-home',
+  'vectus-post-drop-sideways-screen': '/reports/post-drop-sideways',
+  'vectus-post-drop-upturn-candidates': '/reports/post-drop-sideways',
+};
+
 test('all 26 existing questions survive alongside the two distinct new articles', () => {
   assert.equal(catalog.existing.length, 26);
   assert.equal(new Set(slugs).size, 28);
@@ -68,7 +95,7 @@ test('guide link is in the Korean menus and articles end with a service button a
   for (const slug of slugs) {
     const html = read(`guide/${slug}/index.html`);
     assert.match(html, /<figure class="guide-figure">[\s\S]*<svg[^>]*role="img"/, slug);
-    const route = slug === 'vectus-today-assets-market-flow' ? '/logged-home' : ['vectus-post-drop-sideways-screen', 'vectus-post-drop-upturn-candidates'].includes(slug) ? '/reports/post-drop-sideways' : '/';
+    const route = screens[slug] || '/';
     assert.ok(html.includes(`<a class="guide-cta-button" href="https://vectuslab.ai${route}?entry=guide" target="_blank" rel="noopener noreferrer">`), slug);
     assert.match(html, /수익을 약속하지 않습니다/, slug);
   }
@@ -127,4 +154,15 @@ test('feature guides keep visible answers and FAQ aligned with interactive examp
   const recovery = read('guide/vectus-post-drop-upturn-candidates/index.html');
   for (const label of ['횡보·약세 관찰', '단기 회복 조짐', '상승 추세 유지', '상승전환 신호', '상승으로 조건 이탈', '고점 회복 완료']) assert.ok(recovery.includes(label), label);
   assert.doesNotMatch(recovery, /고개 들기 전|재편입 후보|뒤 단계로 갈수록/);
+});
+
+test('service buttons open the screen the article explains, in Korean and English', () => {
+  for (const prefix of ['', 'en/']) {
+    for (const slug of slugs) {
+      const html = read(`${prefix}guide/${slug}/index.html`);
+      const buttons = [...html.matchAll(/<a\b[^>]*href="https:\/\/vectuslab\.ai([^"?]*)\?entry=guide" target="_blank"/g)].map((m) => m[1]);
+      assert.ok(buttons.length >= 1, prefix + slug);
+      for (const route of buttons) assert.equal(route, screens[slug] || '/', prefix + slug);
+    }
+  }
 });

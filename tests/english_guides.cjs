@@ -66,13 +66,13 @@ test('English guide visits and deep-link clicks keep their actual English page p
     };
     context.globalThis = context;
     vm.runInNewContext(read('site-visits.js'), context);
-    assert.equal(calls.length, 2);
+    assert.equal(calls.length, 1); // 운영 한 곳으로만 보낸다(PR 106)
     assert.equal(JSON.parse(calls[0][1].body).path, `/en/guide/${slug}/`);
     const html = read(`en/guide/${slug}/index.html`);
     const href = html.match(/class="guide-cta-button" href="([^"]+)"/)[1];
     listeners.click({ type: 'click', button: 0, target: { closest: () => ({ href }) } });
-    assert.equal(calls.length, 4);
-    const click = JSON.parse(calls[2][1].body);
+    assert.equal(calls.length, 2);
+    const click = JSON.parse(calls[1][1].body);
     assert.equal(click.path, `/en/guide/${slug}/`);
     assert.equal(click.kind, 'cta');
   }
