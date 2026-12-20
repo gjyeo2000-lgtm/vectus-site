@@ -87,6 +87,7 @@ function build(slug, lang) {
 <header class="site-header"><div class="wrap"><a class="brand" href="${base}">VectusLab</a><nav class="site-nav" aria-label="${navLabel}"><a href="${base}">${homeText}</a>${navHtml}<a class="lang-link" lang="${lang === 'ko' ? 'en' : 'ko'}" href="${altUrl}">${altLang}</a></nav><a class="test-web-link" href="https://vectuslab.ai/guest-home?entry=website">${testWebText}</a></div></header>
 <main id="main">${main}</main>
 <footer class="footer"><div class="wrap"><span>${footerText}</span><span>${stageText} · ${youtubeLink}</span></div></footer>
+<script defer src="/box-motion.js"></script>
 </body></html>
 `;
   const directory = path.join(root, ...(lang === 'ko' ? [] : ['en']), slug);

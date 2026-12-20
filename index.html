@@ -1329,7 +1329,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div class="card-steps">
-              ① 보유계약 수집 → ② 약관 원문 대조 → ③ 공백 · 중복 확인<br>
+              <span class="step">① 보유계약 수집</span> → <span class="step">② 약관 원문 대조</span> → <span class="step">③ 공백 · 중복 확인</span><br>
               확인된 근거를 보고 다음 단계를 선택합니다 · 판매 연결은 동의 시에만
             </div>
           </div>
@@ -1366,6 +1366,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
           <div class="engine-core">
+            <svg class="engine-svg" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <path id="insPathInA" d="M20,78 C135,82 145,160 205,170" />
+                <path id="insPathInB" d="M22,166 C110,150 145,184 205,170" />
+                <path id="insPathInC" d="M22,250 C118,236 150,188 205,170" />
+                <path id="insPathOutA" d="M215,170 C278,118 320,88 400,78" />
+                <path id="insPathOutB" d="M215,170 C292,170 330,166 400,166" />
+                <path id="insPathOutC" d="M215,170 C278,222 330,246 400,250" />
+              </defs>
+              <use href="#insPathInA" fill="none" stroke="rgba(195,160,106,.36)" stroke-width="1.4"/>
+              <use href="#insPathInB" fill="none" stroke="rgba(148,131,187,.34)" stroke-width="1.4"/>
+              <use href="#insPathInC" fill="none" stroke="rgba(176,101,95,.34)" stroke-width="1.4"/>
+              <use href="#insPathOutA" fill="none" stroke="rgba(195,160,106,.36)" stroke-width="1.4"/>
+              <use href="#insPathOutB" fill="none" stroke="rgba(148,131,187,.34)" stroke-width="1.4"/>
+              <use href="#insPathOutC" fill="none" stroke="rgba(176,101,95,.34)" stroke-width="1.4"/>
+              <circle class="moving-dot" r="4" fill="var(--gold)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#insPathInA"/></animateMotion></circle>
+              <circle class="moving-dot delay" r="4" fill="var(--violet)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#insPathInB"/></animateMotion></circle>
+              <circle class="moving-dot delay2" r="4" fill="var(--red)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#insPathInC"/></animateMotion></circle>
+              <circle class="moving-dot delay" r="4" fill="var(--gold)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#insPathOutA"/></animateMotion></circle>
+              <circle class="moving-dot delay2" r="4" fill="var(--violet)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#insPathOutB"/></animateMotion></circle>
+              <circle class="moving-dot" r="4" fill="var(--red)"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#insPathOutC"/></animateMotion></circle>
+            </svg>
             <div class="engine-orb">
               <div>
                 <div class="engine-kicker">Vectus Judgment Core</div>
@@ -1626,6 +1648,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     })();
   </script>
   <script src="trust-motion.js" defer></script>
+  <script src="box-motion.js" defer></script>
   <script src="etf-emp-section.js" defer></script>
   <script src="site-nav.js" defer></script>
 </body>
