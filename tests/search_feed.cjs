@@ -65,3 +65,19 @@ test('seven guides keep the approved search titles that match what people type',
     assert.ok(read(`guide/${slug}/index.html`).includes(`<title>${word}`), slug);
   }
 });
+
+test('stock and fund pages link to six guides by their own titles, in both languages', () => {
+  for (const prefix of ['', 'en/']) {
+    const index = read(`${prefix}guide/index.html`);
+    for (const page of ['stock', 'fund-etf']) {
+      const block = read(`${prefix}${page}/index.html`).match(/<nav class="guide-links"[\s\S]*?<\/nav>/)[0];
+      const items = [...block.matchAll(/<li>(<a [^>]*>[^<]*<\/a>)<\/li>/g)].map((m) => m[1]);
+      assert.equal(new Set(items).size, 6);
+      for (const item of items) assert.ok(index.includes(`<h2>${item}</h2>`), item);
+    }
+  }
+});
+
+test('Korean guide titles end with the Korean brand name', () => {
+  for (const slug of slugs) assert.match(read(`guide/${slug}/index.html`), / \| 벡투스<\/title>/, slug);
+});
