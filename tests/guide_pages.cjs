@@ -169,7 +169,7 @@ test('service buttons open the screen the article explains, in Korean and Englis
 
 test('guides call the screens by the names in the service menu', () => {
   // 2026-12-20 PO 승인: 고객이 메뉴에서 찾을 수 있게 옛 화면 이름을 쓰지 않는다.
-  for (const file of ['llms.txt', 'guide/index.html', ...slugs.map((s) => `guide/${s}/index.html`)]) {
+  for (const file of ['index.html', 'llms.txt', 'guide/index.html', ...slugs.map((s) => `guide/${s}/index.html`)]) {
     for (const old of ['배당투자 종목', '급락 후 횡보 종목', '「적정가와 매수 시점」', '수급 흐름과 체력', '증권사 리포트 요약', '투자조건 종합판단', '「주주 구성·지분율 변동」', '오늘 시장은 어떻게 움직이고 있나요']) {
       assert.ok(!read(file).includes(old), file + ': ' + old);
     }
