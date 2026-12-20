@@ -58,6 +58,10 @@
   },
   "added": [
     "vectus-today-assets-market-flow",
-    "vectus-post-drop-upturn-candidates"
+    "vectus-post-drop-upturn-candidates",
+    "dividend-record-ex-date",
+    "fair-price-calculation",
+    "foreign-net-buying",
+    "undervalued-stock-check"
   ]
 }
