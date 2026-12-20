@@ -33,11 +33,15 @@ const screens = {
   'vectus-today-assets-market-flow': '/logged-home',
   'vectus-post-drop-sideways-screen': '/reports/post-drop-sideways',
   'vectus-post-drop-upturn-candidates': '/reports/post-drop-sideways',
+  'dividend-record-ex-date': '/reports/stock-judgment/dividend-ranking',
+  'fair-price-calculation': '/reports/stock-judgment/long-term',
+  'foreign-net-buying': '/reports/stock-judgment/flow',
+  'undervalued-stock-check': '/reports/stock-judgment/undervalued-candidates',
 };
 
-test('all 26 existing questions survive alongside the two distinct new articles', () => {
+test('all 26 existing questions survive alongside the six added articles', () => {
   assert.equal(catalog.existing.length, 26);
-  assert.equal(new Set(slugs).size, 28);
+  assert.equal(new Set(slugs).size, 32);
   const index = read('guide/index.html');
   const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
   for (const [slug, question] of Object.entries(catalog.original_questions)) {
