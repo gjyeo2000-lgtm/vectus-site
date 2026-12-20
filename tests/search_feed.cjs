@@ -50,3 +50,18 @@ test('feature cards open the matching service screen in both languages', () => {
   assert.equal(targets('index.html').length, 7);
   assert.deepEqual(targets('index.html'), targets('en/index.html'));
 });
+
+test('seven guides keep the approved search titles that match what people type', () => {
+  const words = {
+    'etf-overlap-diversification': 'ETF 중복',
+    'us-etf-holdings-check': '미국 ETF 구성종목 찾는 법',
+    'split-buying-basics': '분할매수 뜻과 방법',
+    'fund-fee-class-check': '펀드 수수료',
+    'vectus-economic-calendar': '경제지표 발표 일정',
+    'dividend-investing-basics': '배당주',
+    'ask-ai-about-stocks': 'AI 주식 추천',
+  };
+  for (const [slug, word] of Object.entries(words)) {
+    assert.ok(read(`guide/${slug}/index.html`).includes(`<title>${word}`), slug);
+  }
+});
