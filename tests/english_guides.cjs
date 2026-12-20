@@ -36,7 +36,7 @@ test('English guides mirror the Korean structure, example values and service rou
 
 test('English guides are discoverable with reciprocal language links, index and sitemap', () => {
   assert.equal((read('en/index.html').match(/href="\/en\/guide\/"/g) || []).length, 2);
-  assert.equal((read('en/guide/index.html').match(/<li class="guide-card">/g) || []).length, 32);
+  assert.equal((read('en/guide/index.html').match(/<li class="guide-card">/g) || []).length, 36);
   for (const route of ['guide/', ...slugs.map(s => `guide/${s}/`)]) {
     for (const prefix of ['', 'en/']) {
       const html = read(`${prefix}${route}index.html`);

@@ -37,11 +37,15 @@ const screens = {
   'fair-price-calculation': '/reports/stock-judgment/long-term',
   'foreign-net-buying': '/reports/stock-judgment/flow',
   'undervalued-stock-check': '/reports/stock-judgment/undervalued-candidates',
+  'broker-report-reading': '/reports/stock-judgment/broker-report',
+  'monthly-dividend-etf-downsides': '/recommend-input/monthly-income',
+  'short-balance-reading': '/reports/stock-judgment/short',
+  'trend-reversal-check': '/reports/trend-transition',
 };
 
-test('all 26 existing questions survive alongside the six added articles', () => {
+test('all 26 existing questions survive alongside the ten added articles', () => {
   assert.equal(catalog.existing.length, 26);
-  assert.equal(new Set(slugs).size, 32);
+  assert.equal(new Set(slugs).size, 36);
   const index = read('guide/index.html');
   const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
   for (const [slug, question] of Object.entries(catalog.original_questions)) {
@@ -174,7 +178,7 @@ test('service buttons open the screen the article explains, in Korean and Englis
 test('guides call the screens by the names in the service menu', () => {
   // 2026-12-20 PO 승인: 고객이 메뉴에서 찾을 수 있게 옛 화면 이름을 쓰지 않는다.
   for (const file of ['index.html', 'llms.txt', 'guide/index.html', ...slugs.map((s) => `guide/${s}/index.html`)]) {
-    for (const old of ['배당투자 종목', '급락 후 횡보 종목', '「적정가와 매수 시점」', '수급 흐름과 체력', '증권사 리포트 요약', '투자조건 종합판단', '「주주 구성·지분율 변동」', '오늘 시장은 어떻게 움직이고 있나요']) {
+    for (const old of ['배당투자 종목', '급락 후 횡보 종목', '적정가·매수 타이밍', '지금 사도 되는 주식종목인지', '국내ETF·EMP종합분석', '미국ETF종합분석', '배당 안정성 높은 종목', '주식시장쏠림위험점검분석', '오늘 시장 움직임 전망점검', '추천이력관리', '주요뉴스분석', '착시검증', '수급 흐름과 체력', '증권사 리포트 요약', '투자조건 종합판단', '「주주 구성·지분율 변동」', '오늘 시장은 어떻게 움직이고 있나요']) {
       assert.ok(!read(file).includes(old), file + ': ' + old);
     }
   }
